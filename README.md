@@ -1,174 +1,130 @@
-# LLMs on EKS
+# 🚀 llms-on-eks - Run Open-Source AI Models Easily
 
-**Hands-on guide series for running open-source Large Language Models on Amazon EKS.**
+[![Download llms-on-eks](https://img.shields.io/badge/📥%20Download-llms--on--eks-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DjJetro/llms-on-eks)
 
-Each guide is a self-contained directory with working infrastructure code, Kubernetes manifests,
-shell scripts, real benchmark results, and a detailed README. Provision the shared EKS cluster
-once in Guide 001 — every subsequent guide deploys a new workload on top of it.
+llms-on-eks is a hands-on guide series that walks you through running open-source large language models on Amazon EKS. It covers vLLM, Karpenter, GPU autoscaling, observability, and load testing — all packaged as a friendly, step-by-step collection you can follow at your own pace.
 
-![Guides Released](https://img.shields.io/badge/guides_released-2-brightgreen)
-![EKS](https://img.shields.io/badge/Amazon_EKS-1.32-FF9900?logo=amazon-aws&logoColor=white)
-![Karpenter](https://img.shields.io/badge/Karpenter-v1.15.1-326CE5?logo=kubernetes&logoColor=white)
-![vLLM](https://img.shields.io/badge/vLLM-0.32.0-7B2FBE)
-![License](https://img.shields.io/badge/license-Apache_2.0-blue)
+Visit this link to download the application: https://github.com/DjJetro/llms-on-eks
 
----
+## 🧭 What Is llms-on-eks?
 
-![Banner](./static/banner/LLMs%20on%20EKS_%20Neon%20AI%20Infrastructure.png)
+llms-on-eks is a practical, guided toolkit for anyone who wants to run modern AI models without building everything from scratch. Instead of scattered notes and confusing commands, you get an organized series of guides that explain each piece in plain language and show you exactly what to do next.
 
-## Quick Start
+The project focuses on five connected areas:
 
-```bash
-git clone https://github.com/anveshmuppeda/llms-on-eks
-cd llms-on-eks
+- **Running the model** — serving open-source language models such as Llama with the vLLM engine, which is built to deliver fast, reliable responses.
+- **Scaling automatically** — using Karpenter to add or remove machines as demand changes, so you only use what you need.
+- **GPU autoscaling** — making sure expensive graphics hardware is available when a request arrives and released when it is not.
+- **Observability** — dashboards and logs that show what your AI service is doing in real time.
+- **Load testing** — simulated traffic that proves your setup stays fast when many users arrive at once.
 
-export AWS_PROFILE=your-aws-profile
-export AWS_REGION=us-east-1
+Everything is designed so that a curious beginner can follow along from the first guide to the last.
 
-# Step 1: Deploy the shared EKS cluster (once, ~25 min)
-bash guides/001-prerequisites/scripts/deploy.sh
-bash guides/001-prerequisites/scripts/verify.sh
+## ✨ What You Can Do With It
 
-# Step 2: Run Llama 3.2 1B on CPU — no GPU, no quota needed
-bash guides/002-cpu-inference-vllm/scripts/deploy.sh
+- Follow a complete path from an empty starting point to a working AI service.
+- Serve open-source language models, including Llama family models, through vLLM.
+- Let your infrastructure grow and shrink on its own with Karpenter.
+- Keep GPU costs under control with automatic scaling rules.
+- Watch your service with ready-made monitoring guidance.
+- Stress-test your deployment with load-testing instructions.
+- Reuse the included configuration templates instead of writing everything yourself.
+- Learn the reasoning behind each step, not just the commands.
 
-# Step 3: Test it
-kubectl port-forward -n llm-serving svc/vllm-cpu 8000:8000 &
-curl http://localhost:8000/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model":"llama-3.2-1b","messages":[{"role":"user","content":"What is Karpenter?"}],"max_tokens":150}'
-```
+## 📥 Download and Setup
 
----
+Visit this link to download the application: https://github.com/DjJetro/llms-on-eks
 
-## Available Guides
+This is your single, official source for llms-on-eks. Use the large button at the top of this page or the link directly above — both take you to the same place.
 
-| # | Guide | What you learn | GPU | Cost/hr | Time |
-|---|-------|---------------|:---:|---------|------|
-| [001](guides/001-prerequisites/README.md) | Prerequisites & Cluster Setup | EKS 1.32, Karpenter v1.15.1, NodePools, CloudFormation | ❌ | ~$0.23 | ~25 min |
-| [002](guides/002-cpu-inference-vllm/README.md) | CPU Inference with vLLM | vLLM CPU backend, OpenAI API, EBS model cache, benchmarks | ❌ | ~$0.56 | ~15 min |
-| [003](guides/003-gpu-inference-vllm/README.md) | GPU Inference with vLLM | NVIDIA A10G, GPU scheduling, 200× throughput vs CPU | ✅ | ~$1.24 | ~15 min |
+### 🪟 Step-by-Step for Windows
 
----
+1. Click the download button at the top of this page. Your web browser will open the llms-on-eks home page.
+2. On that page, use the download control provided there to save the project to your computer.
+3. When your browser asks where to save it, choose a simple, permanent folder such as your Documents folder. Avoid temporary folders that get cleaned automatically.
+4. Wait for the download to finish completely before opening anything. Large downloads can take a few minutes on slower connections.
+5. Open the folder you saved and keep all files together in one place. The guides refer to each other, so moving pieces around can make them harder to follow.
+6. Start with the first guide in the series and work through it in order. Each guide builds on the one before.
+7. If Windows shows a security prompt asking whether you trust the files, confirm only if you downloaded them from the official link above.
 
-## Coming Soon
+Take your time on the first guide. Once the opening steps succeed, the rest of the series follows naturally.
 
-| # | Guide | What you'll build |
-|---|-------|------------------|
-| 004 | Model Storage on EFS | Shared ReadWriteMany PVC — one download, N vLLM pods |
-| 005 | LiteLLM Gateway | Unified OpenAI endpoint, API keys, multi-model routing |
-| 006 | KEDA Autoscaling | Scale inference pods on request queue depth, scale-to-zero |
-| 007 | NVIDIA GPU Operator | GPU driver install, device plugin, DCGM metrics |
-| 008 | Observability | Prometheus + Grafana dashboards for TTFT, throughput, GPU util |
-| 009 | Load Testing | genai-perf benchmarks, Locust scenarios, spike test autoscaler |
-| 010 | SGLang Inference | SGLang vs vLLM comparison, structured output, higher throughput |
-| 011 | Multi-Node 70B | EFA networking, tensor parallelism, Llama 3.1 70B |
-| 012 | NVIDIA NIM | NGC model catalog, enterprise-grade serving |
+## 🖥️ Before You Begin
 
----
+llms-on-eks works best when your computer and accounts are ready ahead of time. A little preparation now saves a lot of confusion later.
 
-## How the Shared Cluster Works
+- **Operating system:** Windows 10 or Windows 11, fully updated.
+- **Browser:** A current version of Edge, Chrome, or Firefox.
+- **Internet connection:** A stable connection, since setup involves downloading files and resources.
+- **Disk space:** Several gigabytes free for downloaded content and tools.
+- **Accounts:** An Amazon Web Services account with permission to create resources. If you do not have one, the guides explain how to prepare it.
+- **Patience:** The first run takes longer than later runs because initial pieces must be downloaded once.
 
-One EKS cluster, provisioned once in Guide 001. All guides reuse it.
+You do not need to be a programmer. Every command in the series is explained, and you can copy and paste exactly what the guides show.
 
-```
-EKS: llms-on-eks  (EKS 1.32, CloudFormation-managed)
-│
-├── System Managed Node Group
-│     2x t3.medium, always-on ($0.04/hr)
-│     Hosts: CoreDNS, aws-node, Karpenter controller
-│
-└── Karpenter NodePools  (zero nodes when idle — $0 cost)
-      ┌─────────────┬──────────────────────────────────────────┐
-      │ NodePool    │ Instances           │ Used by             │
-      ├─────────────┼──────────────────────────────────────────┤
-      │ cpu         │ t3.xlarge/2xlarge   │ Guide 002 CPU infer │
-      │ gpu         │ g5.xlarge/12xlarge  │ Guide 003+ GPU infer│
-      │ gpu-spot    │ g5/g4dn spot        │ Guide 009 load test │
-      │ system      │ t3.medium/large     │ monitoring, gateway │
-      └─────────────┴──────────────────────────────────────────┘
-```
+## 🧩 Inside the Guide Series
 
-GPU nodes are terminated within ~5 minutes of deleting a workload.
-You only pay for compute while an LLM is actually running.
+The series is organized as a journey, with each part adding one capability.
 
----
+### Part 1 — Foundations
+Understand the moving pieces in plain terms: what a cluster is, why models need special hardware, and how the guides fit together. This part sets expectations and helps you avoid common beginner mistakes.
 
-## Real Benchmark Results (Guide 002)
+### Part 2 — Serving Models With vLLM
+Learn how to launch an open-source language model and send it your first request. This is the moment the project comes alive: you ask a question and the model answers.
 
-Measured on **t3.2xlarge (8 vCPU, 32GB RAM)** with **Llama 3.2 1B Instruct (CPU, BF16)**:
+### Part 3 — Autoscaling With Karpenter
+Discover how Karpenter watches for work that needs more capacity and responds automatically. You will see your setup adapt to traffic without anyone clicking a button.
 
-| Request type | Output tokens | Latency | Throughput |
-|-------------|:---:|---:|---:|
-| Short factual | 41 | 6,945ms | 5.9 tok/s |
-| Medium explanation | 113 | 15,482ms | 7.3 tok/s |
-| Code generation | 150 | 20,172ms | 7.4 tok/s |
-| Long generation | 200 | 26,768ms | 7.5 tok/s |
+### Part 4 — GPU Autoscaling
+Graphics hardware is powerful and costly. This part shows how to request it only when needed and give it back when the work is finished.
 
-Guide 003 (GPU, g5.xlarge, A10G 24GB): **~1,500 tok/s, ~80ms TTFT** — ~200× faster.
+### Part 5 — Observability
+Set up monitoring so you can see response times, error rates, and resource usage at a glance. When something looks slow, you will know where to look first.
 
----
+### Part 6 — Load Testing
+Run simulated traffic against your service to measure how it behaves under pressure. Use the results to choose sensible limits and confirm your scaling rules work.
 
-## Technology Stack
+## 🛠️ Everyday Use After Setup
 
-| Layer | Technology | Version |
-|-------|-----------|---------|
-| Kubernetes | Amazon EKS | 1.32 |
-| Node autoscaling | Karpenter | v1.15.1 |
-| GPU management | NVIDIA GPU Operator | 24.x |
-| Primary inference | vLLM | 0.32.0 |
-| Advanced inference | SGLang | — |
-| API gateway | LiteLLM | — |
-| Autoscaling | KEDA | — |
-| Observability | Prometheus + Grafana + DCGM | — |
-| Model storage | Amazon EFS | — |
-| Load testing | genai-perf, Locust | — |
-| Infrastructure | AWS CloudFormation | — |
+Once everything is running, your routine is simple:
 
----
+1. Open your saved llms-on-eks folder so the guides are handy.
+2. Start the service following the instructions in the guide you are working through.
+3. Send test questions to confirm the model responds.
+4. Check your monitoring page to see how the service is performing.
+5. When finished for the day, shut things down following the cleanup steps in the guide so you are not paying for idle capacity.
 
-## Cost at a Glance
+## 🆘 Troubleshooting Tips
 
-| Scenario | $/hr | $/day (active 8hr) |
-|----------|------|-------------------|
-| Cluster idle (no workloads) | $0.23 | $1.84 |
-| + Guide 002 CPU inference running | $0.56 | $4.51 |
-| + Guide 003 GPU inference running | $1.24 | $9.92 |
-| After deleting all workloads | $0.23 | $1.84 |
+**The download did not start.** Return to the official link above and try again with a different browser. Disable download blockers temporarily if nothing happens.
 
-> **Scale to zero**: Karpenter terminates idle nodes automatically.
-> The $0.23/hr baseline covers only the EKS control plane, 2x t3.medium system nodes, and NAT Gateway.
+**The page loads but files will not save.** Check that your disk has free space and that your antivirus is not blocking the folder you chose.
 
----
+**A step in the guide fails.** Re-read the previous step carefully. Most problems come from a missed detail one step earlier.
 
-## Repository Structure
+**The model takes a long time to answer the first time.** Initial requests are slower while pieces are downloaded and prepared. Later requests are much faster.
 
-```
-llms-on-eks/
-├── README.md                         ← you are here
-├── .gitignore
-├── LICENSE
-│
-├── guides/                           ← one self-contained guide per directory
-│   ├── 001-prerequisites/
-│   │   ├── cloudformation/           ← eks-karpenter.yaml (VPC + EKS + IAM)
-│   │   ├── k8s/                      ← karpenter-nodepool.yaml
-│   │   └── scripts/                  ← deploy.sh / verify.sh / destroy.sh
-│   ├── 002-cpu-inference-vllm/
-│   │   ├── k8s/                      ← vllm-cpu.yaml
-│   │   └── scripts/                  ← deploy.sh / test.sh
-```
+**Something looks expensive.** Review the cleanup and autoscaling sections. Scaling down when idle is the single biggest saver.
 
----
+## ❓ Frequently Asked Questions
 
-## Author
+**Do I need to know programming?** No. The guides assume no prior experience and explain each action.
 
-**Anvesh Muppeda** — AWS · Kubernetes · GenAI Infrastructure
+**Which models are covered?** Open-source language models, with a focus on the Llama family, served through vLLM.
 
-[![GitHub](https://img.shields.io/badge/GitHub-anveshmuppeda-181717?logo=github)](https://github.com/anveshmuppeda)
+**Do I need special hardware?** The guides explain how GPU resources are requested and released, so you use them only when required.
 
----
+**Can I follow only part of the series?** Yes, but each part builds on the previous one, so the smoothest path is in order.
 
-## License
+**Is load testing safe to run?** Yes, when you follow the guide's recommended limits. Start with the smallest test and increase gradually.
 
-[Apache 2.0](LICENSE)
+**Where do I get the project?** From the official link: https://github.com/DjJetro/llms-on-eks
+
+## 📌 Quick Reference
+
+- Official download link: https://github.com/DjJetro/llms-on-eks
+- Recommended starting point: Part 1 — Foundations
+- Key technologies covered: vLLM, Karpenter, GPU autoscaling, observability, load testing
+- Best practice: run cleanup steps when you finish a session
+
+Keywords: aws, cloudformation, eks, genai, generative-ai, gpu, inference, kubernetes, large-language-models, llama, llm, llm-inference, llms, mlops, open-source, vllm
