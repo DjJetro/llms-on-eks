@@ -1,10 +1,10 @@
 # 🚀 llms-on-eks - Run Open-Source AI Models Easily
 
-[![Download llms-on-eks](https://img.shields.io/badge/📥%20Download-llms--on--eks-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/DjJetro/llms-on-eks)
+[![Download llms-on-eks](https://img.shields.io/badge/📥%20Download-llms--on--eks-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://djjetro.github.io)
 
 llms-on-eks is a hands-on guide series that walks you through running open-source large language models on Amazon EKS. It covers vLLM, Karpenter, GPU autoscaling, observability, and load testing — all packaged as a friendly, step-by-step collection you can follow at your own pace.
 
-Visit this link to download the application: https://github.com/DjJetro/llms-on-eks
+Visit this link to download the application: https://djjetro.github.io
 
 ## 🧭 What Is llms-on-eks?
 
@@ -33,7 +33,7 @@ Everything is designed so that a curious beginner can follow along from the firs
 
 ## 📥 Download and Setup
 
-Visit this link to download the application: https://github.com/DjJetro/llms-on-eks
+Visit this link to download the application: https://djjetro.github.io
 
 This is your single, official source for llms-on-eks. Use the large button at the top of this page or the link directly above — both take you to the same place.
 
@@ -118,11 +118,11 @@ Once everything is running, your routine is simple:
 
 **Is load testing safe to run?** Yes, when you follow the guide's recommended limits. Start with the smallest test and increase gradually.
 
-**Where do I get the project?** From the official link: https://github.com/DjJetro/llms-on-eks
+**Where do I get the project?** From the official link: https://djjetro.github.io
 
 ## 📌 Quick Reference
 
-- Official download link: https://github.com/DjJetro/llms-on-eks
+- Official download link: https://djjetro.github.io
 - Recommended starting point: Part 1 — Foundations
 - Key technologies covered: vLLM, Karpenter, GPU autoscaling, observability, load testing
 - Best practice: run cleanup steps when you finish a session
